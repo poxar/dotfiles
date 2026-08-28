@@ -3,17 +3,12 @@ set -eu
 
 cd "$HOME/Notes"
 
-sel="$(find . \
-    -not -path '*/.*' \
-    -not -path './Archiv*' \
-    -not -path './todo*' \
-    -type f \
-    -printf "%T@\t%p\n" \
-    | sort -r -n \
-    | awk -F '\t' '{ print $2 }' \
-    | sed 's|^\./||' \
-    | sk)"
-
-if test -n "$sel"; then
-  exec nvim "$sel"
-fi
+find . \
+  -not -path '*/.*' \
+  -not -path './Archiv*' \
+  -not -path './todo*' \
+  -type f \
+  -printf "%T@\t%p\n" \
+  | sort -r -n \
+  | awk -F '\t' '{ print $2 }' \
+  | sed 's|^\./||'

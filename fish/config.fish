@@ -1,5 +1,6 @@
 # No need for such formalities
 set -g fish_greeting
+set --global fish_key_bindings fish_default_key_bindings
 
 set -xg EDITOR nvim
 abbr -ag v nvim

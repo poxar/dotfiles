@@ -1,17 +1,11 @@
 // Check the wiki for a full description of the configuration:
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Introduction
 
-spawn-at-startup "swaybg" "--mode" "fill" "--image" "Wallpaper/purple.png"
+spawn-at-startup "noctalia"
 spawn-at-startup "udiskie" "--automount" "--terminal" "ghostty -e"
-spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
-
-spawn-at-startup "niri-idle"
-spawn-at-startup "niri-eww"
 
 spawn-at-startup "firefox"
 spawn-at-startup "flatpak" "run" "org.signal.Signal"
-spawn-at-startup "flatpak" "run" "org.telegram.desktop"
-spawn-at-startup "flatpak" "run" "com.valvesoftware.Steam" "-silent"
 
 prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
@@ -71,7 +65,7 @@ layout {
     gaps 8
     center-focused-column "never"
     always-center-single-column
-    background-color "transparent"
+    empty-workspace-above-first
 
     default-column-width { proportion 0.5; }
     preset-column-widths {
@@ -102,18 +96,28 @@ animations {
 }
 
 layer-rule {
-  match namespace="^wallpaper$"
+  // match namespace="^wallpaper$"
+  match namespace="^noctalia-backdrop"
   place-within-backdrop true
 }
-
-workspace "web"
 
 // Window rules let you adjust behavior for individual windows.
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Window-Rules
 window-rule {
+  geometry-corner-radius 10
+  clip-to-geometry true
+}
+
+window-rule {
+  match app-id="dev.noctalia.Noctalia"
+  open-floating true
+  default-column-width { fixed 1080; }
+  default-window-height { fixed 920; }
+}
+
+window-rule {
     match at-startup=true app-id=r#"^firefox$"# title=r#"Mozilla Firefox$"#
-    open-maximized-to-edges true
-    open-on-workspace "web"
+    open-maximized true
 }
 
 window-rule {
@@ -137,44 +141,39 @@ hotkey-overlay {
     hide-not-bound
 }
 
-// recent-windows {
-//   highlight {
-//     corner-radius 8
-//   }
-//
-//   binds {
-//     Alt+Tab             { next-window; }
-//     Alt+Shift+Tab       { previous-window; }
-//     Alt+Grave           { next-window filter="app-id"; }
-//     Alt+Shift+Grave     { previous-window filter="app-id"; }
-//
-//     Mod+Tab             { next-window; }
-//     Mod+Shift+Tab       { previous-window; }
-//     Mod+Grave           { next-window filter="app-id"; }
-//     Mod+Shift+Grave     { previous-window filter="app-id"; }
-//   }
-// }
+recent-windows {
+  debounce-ms 750
+
+  highlight {
+    corner-radius 8
+  }
+
+  binds {
+    Alt+Tab             { next-window; }
+    Alt+Shift+Tab       { previous-window; }
+    Alt+Grave           { next-window filter="app-id"; }
+    Alt+Shift+Grave     { previous-window filter="app-id"; }
+  }
+}
 
 binds {
     // Launching things
-    Mod+space   repeat=false { spawn "fuzzel"; }
-    Mod+E       repeat=false { spawn "fuzzel-emoji"; }
-    Mod+V       repeat=false { spawn "fuzzel-snippets"; }
-    Mod+N       repeat=false { spawn "fuzzel-notes"; }
-    Mod+G       repeat=false { spawn "fuzzel-file"; }
-    Mod+A       repeat=false { spawn "fuzzel-audio"; }
+    Mod+space   repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher"; }
+    Mod+V       repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher" "/s "; }
+    Mod+S       repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher" "/win "; }
+    Mod+N       repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher" "/n "; }
+    Mod+G       repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher" "/f "; }
+    Mod+Z       repeat=false { spawn "noctalia" "msg" "panel-toggle" "launcher" "/session "; }
 
     Mod+P       repeat=false { spawn "niri-palette"; }
-    Mod+S       repeat=false { spawn "niri-search"; }
-    Mod+Shift+S repeat=false { spawn "niri-sessions"; }
-    Mod+Z       repeat=false { spawn "niri-actions"; }
     Mod+C       repeat=false { spawn "ghostty" "+new-window"; }
     Mod+B       repeat=false { spawn "ghostty" "-e" "edit-todo"; }
-    Mod+Shift+G repeat=false { spawn "ghostty" "-e" "lf"; }
 
     Mod+I       repeat=false { spawn "keepassxc"; }
     Mod+Shift+Z repeat=false { spawn "wooz" "--map-close" "q" "--invert-scroll"; }
 
+    Mod+E       repeat=false { spawn "nautilus" "-w"; }
+    Mod+Shift+E repeat=false { spawn "ghostty" "-e" "lf"; }
     Mod+W       repeat=false { spawn "niri-ror" "firefox" "firefox"; }
     Mod+Ctrl+W  repeat=false { spawn "firefox"; }
     Mod+T       repeat=false { spawn "niri-ror" "org.signal.Signal" "flatpak run org.signal.Signal"; }
@@ -194,7 +193,6 @@ binds {
 
     // Move focus
     Mod+Tab             { focus-workspace-previous; }
-    Alt+Tab             { focus-workspace-previous; }
 
     Mod+H               { focus-column-left; }
     Mod+J               { focus-window-or-workspace-down; }
@@ -256,8 +254,8 @@ binds {
     Mod+R           { switch-preset-column-width; }
     Mod+Shift+R     { switch-preset-window-height; }
     Mod+Ctrl+R      { reset-window-height; }
-    Mod+F           { maximize-window-to-edges; }
-    Mod+Shift+F     { maximize-column; }
+    Mod+F           { maximize-column; }
+    Mod+Shift+F     { maximize-window-to-edges; }
     Mod+Ctrl+F      { expand-column-to-available-width; }
 
     Mod+Shift+space { switch-focus-between-floating-and-tiling; }
