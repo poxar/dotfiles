@@ -58,6 +58,10 @@ cursor {
     hide-when-typing
 }
 
+overview {
+  backdrop-color "#2E0961"
+}
+
 // Display output configuration.
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Outputs
 output "Advanced Micro Peripherals Ltd ES07D03 EVE213401165" {
@@ -97,13 +101,6 @@ layout {
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Animations
 animations {
     off
-}
-
-// Layer rules let you adjust behavior for individual layer-shell surfaces.
-// https://niri-wm.github.io/niri/Configuration%3A-Layer-Rules.html
-layer-rule {
-  match namespace="^wallpaper$"
-  place-within-backdrop true
 }
 
 // Window rules let you adjust behavior for individual windows.
