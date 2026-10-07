@@ -71,6 +71,13 @@ output "Advanced Micro Peripherals Ltd ES07D03 EVE213401165" {
     focus-at-startup
 }
 
+output "BOE NE135A1M-NY1 Unknown" {
+  mode "2880x1920@120"
+  scale 2
+  variable-refresh-rate
+  focus-at-startup
+}
+
 // Settings that influence how windows are positioned and sized.
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Layout
 layout {
