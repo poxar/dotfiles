@@ -1,6 +1,7 @@
 width=300
 padding=10
 outer-margin=10
+border-radius=6
 
 font=Fira Code 11
 
