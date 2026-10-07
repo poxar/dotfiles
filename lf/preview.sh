@@ -7,7 +7,7 @@ x="$4"
 y="$5"
 
 image() {
-  kitten icat --clear --stdin no --transfer-mode memory --place "${w}x${h}@${x}x${y}" "$1" </dev/null >/dev/tty
+  chafa -f sixels -s "${w}x${h}" --polite on -t 1 --bg "#fdf8f3" "$1"
   exit 1
 }
 
