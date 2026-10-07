@@ -1,0 +1,16 @@
+#!/bin/sh
+set -eu
+
+APPNAME="$1"
+CMD="$2"
+
+WS=$(niri msg -j workspaces | jq -r '.[] | select(.is_focused) | .idx')
+WINDOW=$(niri msg -j windows | jq -r ".[] | select (.app_id == \"${APPNAME}\") | \"\(.id)\t\(.title)\"")
+
+if test -n "$WINDOW"; then
+  ID=$(echo "$WINDOW" | fuzzel --dmenu --with-nth 3 --accept-nth 1 --auto-select)
+  niri msg action move-window-to-workspace --window-id "$ID" "$WS"
+  niri msg action focus-window --id "$ID"
+else
+  exec $CMD
+fi

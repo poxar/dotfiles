@@ -1,0 +1,13 @@
+#window-box {
+  padding: 64px;
+  border: 1px solid black;
+  background-color: #fdf8f3;
+}
+
+window {
+  background-image: url("/home/pmi/Wallpaper/purple.png");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: black;
+}
