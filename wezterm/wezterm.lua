@@ -68,6 +68,7 @@ config.colors = {
 config.cursor_thickness = "0.05cell"
 config.force_reverse_video_cursor = true
 config.quick_select_remove_styling = true
+config.adjust_window_size_when_changing_font_size = false
 
 config.keys = {
   { key = 'UpArrow', mods = 'SHIFT', action = act.ScrollByLine(-1) },
