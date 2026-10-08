@@ -8,22 +8,29 @@
 
 # GENERAL ==============================
 
-warning = { }
-error = { }
-info = { }
-hint = { }
-diagnostic = { }
+warning = { fg = "fg_orange" }
+error = { fg = "fg_red" }
+info = { fg = "fg_dim" }
+hint = { fg = "fg_dim" }
+
+diagnostic.hint = { fg = "fg_dim" }
+diagnostic.info = { fg = "fg_dim" }
+diagnostic.warning = { fg = "fg_orange" }
+diagnostic.error = { fg = "fg_red" }
+diagnostic.unnecessary = { fg = "fg_purple" }
+diagnostic.deprecated = { fg = "fg_purple", modifiers = ["strikethrough"] }
 
 # UI ==============================
 # For styling helix itself.
 
 'ui.background' = { bg = "bg_std" }
-'ui.window' = { }
+'ui.window' = { fg = "fg_dim" }
 'ui.gutter' = { fg = "fg_dim" }
 
 'ui.text' = { fg = "fg_std" }
-'ui.text.focus' = { }
-'ui.text.info' = { }
+'ui.text.focus' = { bg = "bg_medium" }
+'ui.text.inactive' = { fg = "fg_dim" }
+# 'ui.text.info' = { } # TODO
 
 'ui.cursor' = { fg = "fg_std", bg = "bg_dark" }
 'ui.cursor.primary' = { modifiers = ["reversed"] }
@@ -37,17 +44,14 @@ diagnostic = { }
 'ui.linenr' = { }
 'ui.linenr.selected' = { modifiers = ["bold"] }
 
-'ui.virtual' = { }
-'ui.virtual.ruler' = { }
-'ui.virtual.whitespace' = { }
+'ui.virtual' = { fg = "fg_dim" }
+'ui.virtual.ruler' = { bg = "bg_light" }
+'ui.virtual.whitespace' = { fg = "bg_medium" }
 'ui.virtual.indent-guide' = { fg = "bg_medium" }
+'ui.virtual.jump-label' = { fg = "fg_purple", bg = "bg_purple" }
 
-'ui.statusline' = { }
-'ui.statusline.active' = { }
-'ui.statusline.inactive' = { }
-"ui.statusline.normal" = { }
-"ui.statusline.insert" = { }
-"ui.statusline.select" = { }
+'ui.statusline' = { modifiers = ["reversed"] }
+'ui.statusline.inactive' = { bg = "bg_medium", modifiers = [] }
 
 'ui.help' = { }
 
@@ -132,27 +136,15 @@ diagnostic = { }
 # Markup ==============================
 # Colors for markup languages, like Markdown or XML.
 
-'markup.heading.1' = { }
-'markup.heading.2' = { }
-'markup.heading.3' = { }
-'markup.heading.4' = { }
-'markup.heading.5' = { }
-'markup.heading.6' = { }
-'markup.heading.marker' = { }
+'markup.heading' = { modifiers = ["bold"] }
+'markup.heading.marker' = { fg = "fg_dim", modifiers = [] }
+'markup.list' = { fg = "fg_dim" }
 
-'markup.list' = { }
-'markup.list.numbered' = { }
-'markup.list.unnumbered' = { }
+'markup.bold' = { modifiers = ["bold"] }
+'markup.italic' = { modifiers = ["italic"] }
 
-'markup.bold' = { }
-'markup.italic' = { }
-
-'markup.link' = { }
-'markup.link.url' = { }
-'markup.link.label' = { }
-'markup.link.text' = { }
-
-'markup.quote' = { }
+'markup.link' = { fg = "fg_blue" }
+'markup.quote' = { fg = "fg_dim" }
 
 
 # Markup - Interface ==============================
@@ -174,10 +166,10 @@ diagnostic = { }
 # Diff ==============================
 # Version control changes.
 
-'diff.plus' = { }
-'diff.minus' = { }
-'diff.delta' = { }
-'diff.delta.moved' = { }
+'diff.plus' = { fg = "fg_green", bg = "bg_green" }
+'diff.minus' = { fg = "fg_red", bg = "bg_red" }
+'diff.delta' = { fg = "fg_std", bg = "bg_orange" }
+'diff.delta.moved' = { fg = "fg_std", bg = "bg_yellow" }
 
 
 [palette]
