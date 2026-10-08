@@ -15,5 +15,5 @@ sel="$(find . \
     | fuzzel --dmenu)"
 
 if test -n "$sel"; then
-  exec wezterm start --cwd "$HOME/Notes" -- nvim "$sel"
+  exec footclient -D "$HOME/Notes" -- nvim "$sel"
 fi

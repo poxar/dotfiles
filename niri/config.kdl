@@ -171,13 +171,13 @@ binds {
     Mod+E       repeat=false { spawn "fuzzel-emoji"; }
 
     Mod+P       repeat=false { spawn "niri-palette"; }
-    Mod+C       repeat=false { spawn "wezterm" "start"; }
-    Mod+B       repeat=false { spawn "wezterm" "start" "--" "edit-todo"; }
+    Mod+C       repeat=false { spawn "footclient"; }
+    Mod+B       repeat=false { spawn "footclient" "--" "edit-todo"; }
 
     Mod+I       repeat=false { spawn "keepassxc"; }
     Mod+Shift+Z repeat=false { spawn "wooz" "--map-close" "q" "--invert-scroll"; }
 
-    Mod+Shift+E repeat=false { spawn "wezterm" "start" "--" "lf"; }
+    Mod+Shift+E repeat=false { spawn "footclient" "--" "lf"; }
     Mod+W       repeat=false { spawn "niri-ror" "firefox" "firefox"; }
     Mod+Ctrl+W  repeat=false { spawn "firefox"; }
     Mod+T       repeat=false { spawn "niri-rob" "signal" "signal-desktop"; }
