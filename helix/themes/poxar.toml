@@ -1,0 +1,204 @@
+# Template document for helix color schemes
+# See also: https://docs.helix-editor.com/themes.html
+#
+# NOTE: Keys default to the most specific parent value.
+#       e.g ui.cursor.primary > ui.cursor > ui
+
+
+
+# GENERAL ==============================
+
+warning = { }
+error = { }
+info = { }
+hint = { }
+diagnostic = { }
+
+# UI ==============================
+# For styling helix itself.
+
+'ui.background' = { bg = "bg_std" }
+'ui.window' = { }
+'ui.gutter' = { fg = "fg_dim" }
+
+'ui.text' = { fg = "fg_std" }
+'ui.text.focus' = { }
+'ui.text.info' = { }
+
+'ui.cursor' = { fg = "fg_std", bg = "bg_dark" }
+'ui.cursor.primary' = { modifiers = ["reversed"] }
+# 'ui.cursor.insert' = { }
+# 'ui.cursor.select' = { }
+'ui.cursor.match' = { fg = "fg_purple", bg = "bg_purple" }
+
+'ui.selection' = { bg = "bg_medium" }
+'ui.selection.primary' = { bg = "bg_medium" }
+
+'ui.linenr' = { }
+'ui.linenr.selected' = { modifiers = ["bold"] }
+
+'ui.virtual' = { }
+'ui.virtual.ruler' = { }
+'ui.virtual.whitespace' = { }
+'ui.virtual.indent-guide' = { fg = "bg_medium" }
+
+'ui.statusline' = { }
+'ui.statusline.active' = { }
+'ui.statusline.inactive' = { }
+"ui.statusline.normal" = { }
+"ui.statusline.insert" = { }
+"ui.statusline.select" = { }
+
+'ui.help' = { }
+
+'ui.highlight' = { }
+
+'ui.menu' = { }
+'ui.menu.selected' = { }
+
+'ui.popup' = { }
+'ui.popup.info' = { }
+
+
+# SYNTAX HIGHLIGHTING ==============================
+# All the keys here are Treesitter scopes.
+
+'attribute' = { fg = "fg_purple" }
+
+# 'type' = { modifiers = ["bold"] }
+# 'type.builtin' = { }
+# 'type.parameter' = { modifiers = ["bold"] }
+# 'type.enum.variant' = { }
+
+'constructor' = { }
+
+'constant' = { }
+'constant.builtin' = { modifiers = ["bold"] }
+'constant.character' = { fg = "fg_green" }
+'constant.character.escape' = { fg = "fg_std", modifiers = ["bold"] }
+'constant.numeric' = { fg = "fg_blue" }
+
+'string' = { fg = "fg_green" }
+# 'string.regexp' = { }
+'string.special' = { fg = "fg_blue" }
+# 'string.special.path' = { }
+# 'string.special.url' = { }
+# 'string.special.symbol' = { }
+
+'property' = { }
+'special' = { }
+
+'comment' = { fg = "fg_dim" }
+'comment.line' = { }
+'comment.block' = { }
+'comment.block.documentation' = { }
+
+'variable' = { }
+'variable.builtin' = { }
+'variable.parameter' = { }
+'variable.other.member' = { }
+
+'label' = { }
+
+'punctuation' = { fg = "fg_dim" }
+# 'punctuation.delimiter' = { fg = "fg_dim" }
+# 'punctuation.bracket' = { fg = "fg_dim" }
+
+'keyword' = { modifiers = ["bold"] }
+# 'keyword.control' = { modifiers = ["bold"] }
+# 'keyword.control.conditional' = { }
+# 'keyword.control.repeat' = { }
+# 'keyword.control.import' = { }
+# 'keyword.control.return' = { }
+# 'keyword.control.exception' = { }
+# 'keyword.operator' = { }
+'keyword.directive' = { fg = "fg_purple" }
+# 'keyword.function' = { }
+
+'operator' = { }
+
+'function' = { }
+'function.builtin' = { }
+'function.method' = { }
+'function.macro' = { fg = "fg_purple" }
+'function.special' = { fg = "fg_purple" }
+
+'tag' = { }
+'tag.error' = { }
+
+'namespace' = { fg = "fg_dim" }
+
+
+# Markup ==============================
+# Colors for markup languages, like Markdown or XML.
+
+'markup.heading.1' = { }
+'markup.heading.2' = { }
+'markup.heading.3' = { }
+'markup.heading.4' = { }
+'markup.heading.5' = { }
+'markup.heading.6' = { }
+'markup.heading.marker' = { }
+
+'markup.list' = { }
+'markup.list.numbered' = { }
+'markup.list.unnumbered' = { }
+
+'markup.bold' = { }
+'markup.italic' = { }
+
+'markup.link' = { }
+'markup.link.url' = { }
+'markup.link.label' = { }
+'markup.link.text' = { }
+
+'markup.quote' = { }
+
+
+# Markup - Interface ==============================
+# "These scopes are used for theming the editor interface."
+
+'markup.normal' = { }
+'markup.normal.completion' = { }
+'markup.normal.raw' = { }
+
+'markup.heading.completion' = { }
+'markup.heading.raw' = { }
+
+'markup.raw' = { }
+'markup.raw.block' = { }
+'markup.raw.inline' = { }
+'markup.raw.inline.completion' = { }
+'markup.raw.inline.hover' = { }
+
+# Diff ==============================
+# Version control changes.
+
+'diff.plus' = { }
+'diff.minus' = { }
+'diff.delta' = { }
+'diff.delta.moved' = { }
+
+
+[palette]
+fg_std    =  "#000000"
+fg_dim    =  "#6a6868"
+
+fg_red    =  "#b34444"
+fg_green  =  "#005f00"
+fg_blue   =  "#005fd7"
+fg_brown  =  "#2c2500"
+fg_orange =  "#d88b4d"
+fg_purple =  "#6d1ab3"
+
+bg_std    = "#fdf8f3"
+bg_light  = "#f1eae5"
+bg_medium = "#ddd3cd"
+bg_dark   = "#b5b1ae"
+
+bg_red    = "#ffb3b3"
+bg_green  = "#c8f0c8"
+bg_blue   = "#c8d6ff"
+bg_yellow = "#ffdf64"
+bg_orange = "#ffe0b8"
+bg_purple = "#d2adff"

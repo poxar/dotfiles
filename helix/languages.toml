@@ -1,0 +1,15 @@
+[[language]]
+name = "todotxt"
+file-types = [{ glob = "todo.txt" }, { glob = "*.todo.txt" }, "todotxt"]
+
+[[language]]
+name = "text"
+scope = "source.txt"
+file-types = ["txt"]
+soft-wrap.enable = true
+soft-wrap.wrap-at-text-width = true
+
+[[language]]
+name = "markdown"
+soft-wrap.enable = true
+soft-wrap.wrap-at-text-width = true

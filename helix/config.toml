@@ -1,0 +1,41 @@
+theme = "poxar"
+
+[editor]
+line-number = "relative"
+gutters = ["line-numbers", "spacer"]
+scrolloff = 1
+
+[editor.cursor-shape]
+normal = "block"
+insert = "bar"
+select = "underline"
+
+[editor.smart-tab]
+enable = false
+
+[editor.statusline]
+left = ["file-name", "read-only-indicator", "file-modification-indicator"]
+right = ["register", "diagnostics", "selections", "spinner"]
+
+[editor.inline-diagnostics]
+cursor-line = "hint"
+other-lines = "error"
+
+[keys.normal.g.o]
+c = ":config-open"
+l = ":config-reload"
+C = ":open ~/.config/helix/themes/poxar.toml"
+L = ":theme poxar"
+
+n = ":open ~/Notes/Eingang.md"
+N = ":cd ~/Notes"
+t = ":open ~/Notes/todo/todo.txt"
+T = ":cd ~/Notes/todo"
+d = ":open ~/Notes/todo/done.txt"
+
+[keys.normal.space]
+# TODO: Should be replace with pushd popd on next release
+n = [":open ~/Notes/Eingang.md", "file_picker_in_current_buffer_directory"]
+q = ":wq"
+l = ":w"
+space = ":w"

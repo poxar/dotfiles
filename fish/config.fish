@@ -2,9 +2,8 @@
 set -g fish_greeting
 set --global fish_key_bindings fish_default_key_bindings
 
-set -xg EDITOR nvim
-abbr -ag v nvim
-abbr -ag vs nvim -S Session.vim
+set -xg EDITOR helix
+abbr -ag hx helix
 
 # Use a sane browser
 set -xg BROWSER firefox
