@@ -12,7 +12,7 @@ set -xg BROWSER firefox
 umask 0027
 
 abbr -ag less less -FqX
-set -xg PAGER 'less'
+set -xg PAGER less
 set -xg LESSHISTFILE -
 set -xg LESSOPEN ""
 
@@ -26,17 +26,17 @@ abbr -ag lt ls -lhtr
 
 # simple piping
 if test (echo $FISH_VERSION | tr -d . | sed 's/-.*//') -ge 360
-  abbr -a --position anywhere --set-cursor L "% | less -FqX"
-  abbr -a --position anywhere --set-cursor T "% | tail"
-  abbr -a --position anywhere --set-cursor F "% | tail -f"
+    abbr -a --position anywhere --set-cursor L "% | less -FqX"
+    abbr -a --position anywhere --set-cursor T "% | tail"
+    abbr -a --position anywhere --set-cursor F "% | tail -f"
 
-  abbr -a --position anywhere G "| grep"
-  abbr -a --position anywhere S "| sort"
-  abbr -a --position anywhere U "| uniq"
+    abbr -a --position anywhere G "| grep"
+    abbr -a --position anywhere S "| sort"
+    abbr -a --position anywhere U "| uniq"
 
-  if command -q wl-copy
-    abbr -a --position anywhere --set-cursor C "% | wl-copy"
-  end
+    if command -q wl-copy
+        abbr -a --position anywhere --set-cursor C "% | wl-copy"
+    end
 end
 
 # Setup some tools
