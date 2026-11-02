@@ -81,7 +81,7 @@ output "BOE NE135A1M-NY1 Unknown" {
 // Settings that influence how windows are positioned and sized.
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Layout
 layout {
-    gaps 8
+    gaps 0
     center-focused-column "never"
     always-center-single-column
     empty-workspace-above-first
@@ -94,13 +94,13 @@ layout {
     }
 
     focus-ring {
-        width 2
-        active-color "#000000"
-        inactive-color "#505050"
+        off
     }
 
     border {
-        off
+        width 0.5
+        active-color "#000000"
+        inactive-color "#000000"
     }
 }
 
