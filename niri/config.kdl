@@ -112,10 +112,6 @@ animations {
 
 // Window rules let you adjust behavior for individual windows.
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Window-Rules
-window-rule {
-  geometry-corner-radius 10
-  clip-to-geometry true
-}
 
 window-rule {
     match at-startup=true app-id=r#"^firefox$"# title=r#"Mozilla Firefox$"#
@@ -142,6 +138,7 @@ window-rule {
 window-rule {
     match app-id=r#"^steam$"#
     match title=r#"^Steam"#
+    open-maximized true
     default-column-width { proportion 0.66667; }
 }
 
