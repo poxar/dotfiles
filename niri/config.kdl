@@ -96,6 +96,10 @@ layout {
         off
     }
 
+    shadow {
+        on
+    }
+
     border {
         width 0.5
         active-color "#000000"
