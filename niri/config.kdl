@@ -9,7 +9,6 @@ spawn-at-startup "mako"
 
 spawn-at-startup "firefox"
 spawn-at-startup "signal-desktop"
-spawn-at-startup "flatpak" "run" "org.telegram.desktop" "-autostart"
 
 prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
@@ -126,7 +125,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"^com\.discordapp\.Discord$"#
+    match app-id=r#"^discord$"#
     open-maximized true
 }
 
@@ -178,8 +177,8 @@ binds {
     Mod+W       repeat=false { spawn "niri-ror" "firefox" "firefox"; }
     Mod+Ctrl+W  repeat=false { spawn "firefox"; }
     Mod+T       repeat=false { spawn "niri-rob" "signal" "signal-desktop"; }
-    Mod+Shift+T repeat=false { spawn "niri-rob" "org.telegram.desktop" "flatpak run org.telegram.desktop"; }
-    Mod+D       repeat=false { spawn "niri-rob" "com.discordapp.Discord" "flatpak run com.discordapp.Discord"; }
+    Mod+Shift+T repeat=false { spawn "niri-rob" "org.telegram.desktop" "Telegram"; }
+    Mod+D       repeat=false { spawn "niri-rob" "discord" "discord"; }
 
     // Special stuff
     Mod+Backspace repeat=false { close-window; }
