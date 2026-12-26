@@ -2,7 +2,7 @@
 // https://github.com/YaLTeR/niri/wiki/Configuration:-Introduction
 
 spawn-at-startup "gtklock"
-spawn-at-startup "xss-lock" "gtklock"
+spawn-at-startup "swayidle" "-w" "before-sleep" "gtklock" "lock" "gtklock"
 spawn-at-startup "udiskie" "--automount" "--no-terminal"
 spawn-at-startup "awww-daemon"
 spawn-at-startup "mako"
